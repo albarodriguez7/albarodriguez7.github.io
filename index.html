@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://albarodriguez7.github.io/">
 <meta property="og:title" content="Alba Rodríguez — Junior AI Engineer">
-<meta property="og:description" content="Agentes de IA con LangChain y LangGraph: herramientas, RAG y evaluación en LangSmith. Proyectos, casos de estudio y código.">
+<meta property="og:description" content="Agentes de IA con LangChain y LangGraph: herramientas, RAG y evaluación en LangSmith. Proyectos, demo y código.">
 <meta property="og:image" content="https://albarodriguez7.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1051,6 +1051,12 @@
     .stat-num { font-size: 1.25rem; }
   }
   .about-grid > *, .stat { min-width: 0; }
+  /* ── Demo ── */
+  .demo { scroll-margin-top: 5rem; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+  .demo img { display: block; width: 100%; height: auto; border: 1.5px solid var(--border); border-radius: 8px; }
+  .demo figcaption, .demo-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+
 </style>
 </head>
 <body>
@@ -1060,8 +1066,6 @@
   <a href="#hero" class="nav-logo">AR_</a>
   <ul class="nav-links">
     <li><a href="#projects" data-en="Projects">Proyectos</a></li>
-    <li><a href="#agents" data-en="Agents">Agentes</a></li>
-    <li><a href="casos.html" data-en="Case studies">Casos de estudio</a></li>
     <li><a href="#about" data-en="About">Sobre mí</a></li>
     <li><a href="#contact" data-en="Contact">Contacto</a></li>
   </ul>
@@ -1087,7 +1091,6 @@
     </div>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary" data-en="See projects →">Ver proyectos →</a>
-      <a href="casos.html" class="btn btn-outline" data-en="Case studies">Casos de estudio</a>
       <a href="mailto:albarodriguezperales7@gmail.com" class="btn btn-outline" data-en="Contact">Contactar</a>
     </div>
   </div>
@@ -1182,8 +1185,7 @@
         <span class="tag">GitHub Actions</span>
       </div>
       <div class="card-links">
-        <a href="casos.html#leads" class="card-link primary" data-en="Case study →">Caso de estudio →</a>
-        <a href="https://github.com/albarodriguez7/AgentesIA_Marketing#demo" target="_blank" rel="noopener" class="card-link" data-en="Demo ↗">Demo ↗</a>
+        <a href="#demo" class="card-link primary" data-en="Watch demo ↓">Ver demo ↓</a>
         <a href="https://github.com/albarodriguez7/AgentesIA_Marketing" target="_blank" rel="noopener" class="card-link" data-en="Code ↗">Código ↗</a>
       </div>
     </article>
@@ -1209,10 +1211,24 @@
         <span class="tag">LangSmith</span>
       </div>
       <div class="card-links">
-        <a href="casos.html#reservas" class="card-link primary" data-en="Case study →">Caso de estudio →</a>
         <a href="https://github.com/albarodriguez7/ChatBot_Peluqueria" target="_blank" rel="noopener" class="card-link" data-en="Code ↗">Código ↗</a>
       </div>
     </article>
+  </div>
+
+  <div id="demo" class="demo">
+    <h3 class="sub-heading" data-en="Demo · Lead generation platform (website audit)">Demo · Plataforma de captación (auditoría web)</h3>
+    <div class="demo-grid">
+      <figure>
+        <img src="demo-web-con-fallos.gif" loading="lazy" alt="Demo: auditoría de una web con fallos">
+        <figcaption data-en="Website with issues">Web con fallos</figcaption>
+      </figure>
+      <figure>
+        <img src="demo-web-casi-perfecta.gif" loading="lazy" alt="Demo: auditoría de una web casi perfecta">
+        <figcaption data-en="Almost perfect website">Web casi perfecta</figcaption>
+      </figure>
+    </div>
+    <p class="demo-note" data-en="Sped-up video: the real analysis takes about 20 seconds. Website addresses are blurred.">Vídeo acelerado: la espera real del análisis es de unos 20 segundos. Las direcciones de las webs están difuminadas.</p>
   </div>
 
   <h3 class="sub-heading" data-en="Other projects · Data Science and APIs">Otros proyectos · Data Science y APIs</h3>
@@ -1258,154 +1274,6 @@
         <span class="tag">Seaborn</span>
       </div>
     </a>
-  </div>
-</section>
-
-<!-- AGENTES: anatomía de un agente LangGraph + cadena RAG -->
-<section id="agents">
-  <div class="section-label" data-en="Under the hood">Bajo el capó</div>
-  <h2 data-en="How an agent thinks">Así piensa un agente</h2>
-
-  <div class="agent-lab">
-    <div class="lab-panel">
-      <div class="lab-head">
-        <span>StateGraph · ReAct</span>
-        <span class="lab-status" id="graph-status">ejecutando</span>
-      </div>
-      <svg id="graph-svg" viewBox="10 0 450 360" role="img" aria-label="Grafo de LangGraph: start, nodo agent, nodo tools y end. El agente llama a herramientas en bucle hasta dar la respuesta final.">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="rgba(255,255,255,0.35)"/>
-          </marker>
-        </defs>
-
-        <path id="e-start" class="g-edge" d="M115 60 L115 144" marker-end="url(#arrow)"/>
-        <path id="e-tools" class="g-edge cond" d="M190 154 C 220 116, 262 116, 290 152" marker-end="url(#arrow)"/>
-        <path id="e-back"  class="g-edge" d="M290 190 C 262 226, 220 226, 190 188" marker-end="url(#arrow)"/>
-        <path id="e-end"   class="g-edge cond" d="M115 196 L115 300" marker-end="url(#arrow)"/>
-
-        <text class="g-edge-label" x="240" y="112" text-anchor="middle">tool_calls</text>
-        <text class="g-edge-label" x="240" y="236" text-anchor="middle" data-en="result">resultado</text>
-        <text class="g-edge-label" x="125" y="252" data-en="final answer">respuesta final</text>
-
-        <g class="g-node term" id="n-start">
-          <rect class="halo" x="60" y="18" width="110" height="38" rx="19"/>
-          <rect x="60" y="18" width="110" height="38" rx="19"/>
-          <text x="115" y="38">__start__</text>
-        </g>
-        <g class="g-node" id="n-agent">
-          <rect class="halo" x="40" y="146" width="150" height="50" rx="8"/>
-          <rect x="40" y="146" width="150" height="50" rx="8"/>
-          <text x="115" y="164">agent</text>
-          <text class="sub" x="115" y="182">LLM · call_model</text>
-        </g>
-        <g class="g-node" id="n-tools">
-          <rect class="halo" x="290" y="146" width="140" height="50" rx="8"/>
-          <rect x="290" y="146" width="140" height="50" rx="8"/>
-          <text x="360" y="164">tools</text>
-          <text class="sub" x="360" y="182">ToolNode · SQLite</text>
-        </g>
-        <g class="g-node term" id="n-end">
-          <rect class="halo" x="60" y="302" width="110" height="38" rx="19"/>
-          <rect x="60" y="302" width="110" height="38" rx="19"/>
-          <text x="115" y="322">__end__</text>
-        </g>
-
-        <circle id="graph-pulse" r="5" cx="115" cy="60"/>
-      </svg>
-      <div class="thinking" id="graph-thinking"><span data-en="the LLM is reasoning">el LLM está razonando</span><i></i><i></i><i></i></div>
-    </div>
-
-    <div class="lab-panel">
-      <div class="lab-head">
-        <span>state["messages"]</span>
-        <span id="msg-count">0 mensajes</span>
-      </div>
-      <ul class="state-log" id="state-log" aria-live="off"></ul>
-    </div>
-  </div>
-  <p class="lab-caption" data-en="Simulation of the booking agent: the <strong>agent</strong> node decides which tool to use, <strong>tools</strong> runs it against the database, and the result goes back into the state until the LLM can answer.">
-    Simulación del agente de reservas: el nodo <strong>agent</strong> decide qué herramienta usar, <strong>tools</strong> la ejecuta contra la base de datos y el resultado vuelve al estado hasta que el LLM puede responder.
-  </p>
-
-  <div class="lab-panel rag-panel">
-    <div class="lab-head">
-      <span data-en="RAG chain · LCEL">Cadena RAG · LCEL</span>
-      <span class="lab-status">retrieval</span>
-    </div>
-    <div class="rag-chain">
-      <span class="rag-dot" aria-hidden="true"></span>
-      <div class="rag-step" style="--i:0"><div class="rag-icon">💬</div><div class="rag-name" data-en="question">pregunta</div><div class="rag-sub" data-en="“Do you do highlights?”">«¿Hacéis mechas?»</div></div>
-      <div class="rag-step" style="--i:1"><div class="rag-icon">🧬</div><div class="rag-name">embeddings</div><div class="rag-sub" data-en="text → vector">texto → vector</div></div>
-      <div class="rag-step" style="--i:2"><div class="rag-icon">🗂️</div><div class="rag-name">retriever</div><div class="rag-sub">Chroma · top-k</div></div>
-      <div class="rag-step" style="--i:3"><div class="rag-icon">🧩</div><div class="rag-name">prompt</div><div class="rag-sub" data-en="context + question">contexto + pregunta</div></div>
-      <div class="rag-step" style="--i:4"><div class="rag-icon">🧠</div><div class="rag-name">llm</div><div class="rag-sub" data-en="writes the answer">genera la respuesta</div></div>
-      <div class="rag-step" style="--i:5"><div class="rag-icon">✅</div><div class="rag-name" data-en="answer">respuesta</div><div class="rag-sub" data-en="grounded in real docs">con fuentes reales</div></div>
-    </div>
-    <div class="lcel">chain = {"context": retriever, "question": RunnablePassthrough()} <span class="pipe">|</span> prompt <span class="pipe">|</span> llm <span class="pipe">|</span> StrOutputParser()</div>
-  </div>
-</section>
-
-<!-- PRINCIPIOS: decisiones reales de los proyectos -->
-<section id="principles">
-  <div class="section-label" data-en="Engineering">Ingeniería</div>
-  <h2 data-en="How I build reliable agents">Cómo construyo agentes fiables</h2>
-  <p class="section-intro" data-en="An agent that works in a demo isn't enough. These are decisions I made in my own projects so the LLM is useful without being trusted blindly.">Un agente que funciona en una demo no basta. Estas son decisiones que he tomado en mis propios proyectos para que el LLM sea útil sin fiarse de él a ciegas.</p>
-  <div class="projects-grid principles">
-    <div class="project-card principle">
-      <div class="principle-num">01</div>
-      <div class="project-title" data-en="AI extracts, code decides">La IA extrae, el código decide</div>
-      <div class="project-desc" data-en="The LLM only does what it does better than code: understanding messy text. Scoring and the final decision are Python rules covered by 16 tests — consistent, explainable and free.">El LLM solo hace lo que hace mejor que el código: entender texto desordenado. La puntuación y la decisión final son reglas en Python con 16 tests: coherentes, explicables y gratuitas.</div>
-      <div class="principle-src" data-en="Leads agent">Agente de leads</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">02</div>
-      <div class="project-title" data-en="Evidence, not conclusions">Pruebas, no conclusiones</div>
-      <div class="project-desc" data-en="Instead of asking “how many locations does it have?”, the agent must copy the exact sentence or addresses from the website. If it can't find them it says “not found” instead of guessing.">En vez de preguntar «¿cuántas sedes tiene?», el agente debe copiar literalmente la frase o las direcciones de la web. Si no las encuentra, dice «no aparece» en lugar de deducirlo.</div>
-      <div class="principle-src" data-en="Leads agent">Agente de leads</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">03</div>
-      <div class="project-title" data-en="Limits live in code">Los límites van en el código</div>
-      <div class="project-desc" data-en="The page limit doesn't depend on the model obeying: when it is reached, code removes the tools (<code>tool_choice=&quot;none&quot;</code>). In bookings, code — not the model — fixes which customer is being served, so “cancel customer 3's appointment” does nothing.">El límite de páginas no depende de que el modelo obedezca: al alcanzarlo, el código le retira las herramientas (<code>tool_choice="none"</code>). En reservas, el cliente identificado lo fija el código, no el modelo: un «cancela la cita del cliente 3» no tiene efecto.</div>
-      <div class="principle-src" data-en="Both agents">Ambos agentes</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">04</div>
-      <div class="project-title" data-en="Measure before improving">Medir antes de mejorar</div>
-      <div class="project-desc" data-en="A LangSmith dataset of 35 real leads, each answer backed by a quote from the company's website, with 5 separate evaluators. Going through every failure in the traces I found 4 real problems in the agent, fixed them and went from 90% to 99%, comparing experiments at each step.">Dataset en LangSmith con 35 leads reales, cada respuesta respaldada por una cita de la web de la empresa, y 5 evaluadores separados. Revisando cada fallo en las trazas encontré 4 problemas reales del agente, los corregí y pasé del 90 % al 99 %, comparando experimentos en cada paso.</div>
-      <div class="principle-src" data-en="Leads agent">Agente de leads</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">05</div>
-      <div class="project-title" data-en="Consistent data">Datos consistentes</div>
-      <div class="project-desc" data-en="Bookings use SQLite transactions with <code>BEGIN IMMEDIATE</code> so two customers can't take the same slot. Google Calendar is a mirror: if Google fails, the booking is still saved and syncs later.">Las reservas usan transacciones de SQLite con <code>BEGIN IMMEDIATE</code> para que dos clientes no se queden el mismo hueco. Google Calendar es un espejo: si Google falla, la reserva se guarda igual y se sincroniza después.</div>
-      <div class="principle-src" data-en="Booking assistant">Asistente de reservas</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">06</div>
-      <div class="project-title" data-en="No made-up dates">Sin fechas inventadas</div>
-      <div class="project-desc" data-en="A dynamic prompt injects today's date in Madrid plus a 14-day calendar on every message, so the model maps “next Friday” to a real date without doing date arithmetic.">Un prompt dinámico inyecta en cada mensaje la fecha de Madrid y un calendario de 14 días, para que el modelo traduzca «el viernes» a una fecha real sin hacer cálculos.</div>
-      <div class="principle-src" data-en="Booking assistant">Asistente de reservas</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">07</div>
-      <div class="project-title" data-en="Citations you can check">Citas que se comprueban</div>
-      <div class="project-desc" data-en="The audit report can only cite articles the legal RAG actually retrieved: code checks every “(LSSI, art. 10)” against the sources, and an LLM judge — itself tested on known cases — checks that each claim is backed by the law.">El informe de auditoría solo puede citar artículos que el RAG legal ha recuperado de verdad: el código comprueba cada «(LSSI, art. 10)» contra las fuentes, y un LLM como juez, probado antes con casos conocidos, verifica que cada afirmación esté respaldada por la ley.</div>
-      <div class="principle-src" data-en="Website audit">Auditoría web</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">08</div>
-      <div class="project-title" data-en="Decide with data">Decidir con datos</div>
-      <div class="project-desc" data-en="Chunk size, results per query and the move to the cloud were chosen with experiments, not intuition. Azure AI Search matched local Chroma on the same questions (hit@1 0.86, hit@3 1.00) at the cost of ~0.5 s more latency.">El tamaño de los trozos, cuántos se recuperan y el paso a la nube se decidieron con experimentos, no a ojo. Azure AI Search igualó a Chroma en local con las mismas preguntas (hit@1 0,86, hit@3 1,00) a cambio de ~0,5 s más de latencia.</div>
-      <div class="principle-src" data-en="Legal RAG">RAG legal</div>
-    </div>
-    <div class="project-card principle">
-      <div class="principle-num">09</div>
-      <div class="project-title" data-en="The verdict comes from the score">El veredicto sale de la nota</div>
-      <div class="project-desc" data-en="In the audit web page, the big headline (“your website is losing customers”) isn't written by the LLM: code derives it from how many of the 11 checks pass. A site with 3/11 can never get a friendly message.">En la web de auditoría, el titular grande («tu web está dejando escapar clientes») no lo escribe el LLM: lo decide el código según cuántas de las 11 comprobaciones pasan. Una web con 3/11 nunca puede recibir un mensaje amable.</div>
-      <div class="principle-src" data-en="Website audit">Auditoría web</div>
-    </div>
   </div>
 </section>
 
