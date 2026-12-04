@@ -1077,13 +1077,13 @@
       <span class="name">Alba Rodríguez</span>
       <span class="role" data-en="I build<br>AI agents">construyo<br>agentes de IA</span>
     </h1>
-    <p class="hero-desc" data-en="Junior generative AI developer with a Data Science background. I build agents with LangChain and LangGraph that use tools, RAG and real data — and I <strong>measure</strong> them with tests and evaluations in LangSmith.">
-      Desarrolladora junior de IA generativa con base en Data Science. Construyo agentes con LangChain y LangGraph que usan herramientas, RAG y datos reales, y los <strong>mido</strong> con tests y evaluaciones en LangSmith.
+    <p class="hero-desc" data-en="Junior generative AI developer with a Data Science background. I build agents and multi-agent systems with LangChain and LangGraph that use tools, RAG and real data, running locally or on Azure — and I <strong>measure</strong> them with tests and evaluations in LangSmith.">
+      Desarrolladora junior de IA generativa con base en Data Science. Construyo agentes y sistemas multiagente con LangChain y LangGraph que usan herramientas, RAG y datos reales, en local o en Azure, y los <strong>mido</strong> con tests y evaluaciones en LangSmith.
     </p>
     <div class="proof-bar">
       <span class="proof"><b>99 %</b> <span data-en="accuracy on 35 real leads">de acierto en 35 leads reales</span></span>
-      <span class="proof"><b data-en="$0.003">0,003 $</b> <span data-en="approx. per qualified lead">aprox. por lead cualificado</span></span>
-      <span class="proof"><b>+100</b> <span data-en="automated tests">tests automatizados</span></span>
+      <span class="proof"><b data-en="1.00">1,00</b> <span data-en="faithfulness when citing the law (RAG)">de fidelidad al citar la ley (RAG)</span></span>
+      <span class="proof"><b>+200</b> <span data-en="automated tests">tests automatizados</span></span>
     </div>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary" data-en="See projects →">Ver proyectos →</a>
@@ -1120,7 +1120,10 @@
     <span class="skill-pill"><span class="skill-dot"></span>SQLite</span>
     <span class="skill-pill"><span class="skill-dot"></span>Pytest</span>
     <span class="skill-pill"><span class="skill-dot"></span>Docker</span>
-    <span class="skill-pill"><span class="skill-dot"></span>AWS</span>
+    <span class="skill-pill"><span class="skill-dot"></span>Azure OpenAI</span>
+    <span class="skill-pill"><span class="skill-dot"></span>Azure AI Search</span>
+    <span class="skill-pill"><span class="skill-dot"></span>GitHub Actions</span>
+    <span class="skill-pill"><span class="skill-dot"></span>SimPy</span>
     <span class="skill-pill"><span class="skill-dot"></span>Git</span>
     <span class="skill-pill"><span class="skill-dot"></span>Poetry</span>
     <span class="skill-pill"><span class="skill-dot"></span>Scikit-learn</span>
@@ -1140,7 +1143,10 @@
     <span class="skill-pill"><span class="skill-dot"></span>SQLite</span>
     <span class="skill-pill"><span class="skill-dot"></span>Pytest</span>
     <span class="skill-pill"><span class="skill-dot"></span>Docker</span>
-    <span class="skill-pill"><span class="skill-dot"></span>AWS</span>
+    <span class="skill-pill"><span class="skill-dot"></span>Azure OpenAI</span>
+    <span class="skill-pill"><span class="skill-dot"></span>Azure AI Search</span>
+    <span class="skill-pill"><span class="skill-dot"></span>GitHub Actions</span>
+    <span class="skill-pill"><span class="skill-dot"></span>SimPy</span>
     <span class="skill-pill"><span class="skill-dot"></span>Git</span>
     <span class="skill-pill"><span class="skill-dot"></span>Poetry</span>
     <span class="skill-pill"><span class="skill-dot"></span>Scikit-learn</span>
@@ -1156,26 +1162,28 @@
 
   <div class="projects-grid featured">
     <article class="project-card">
-      <div class="project-type" data-en="Agents · Evaluation">Agentes · Evaluación</div>
-      <div class="project-title" data-en="Lead qualification agent">Agente de cualificación de leads</div>
-      <div class="project-desc" data-en="A LangGraph graph built node by node: it researches a company's website, copies the evidence word for word and turns it into structured data with Pydantic. The final decision is made by tested business rules, not the LLM. Evaluated in LangSmith on 35 real leads checked against each company's website: analysing the failures took it from 90% to 99%.">
-        Grafo de LangGraph construido nodo a nodo: investiga la web de una empresa, copia las pruebas literalmente y las convierte en datos estructurados con Pydantic. La decisión final la toman reglas de negocio con tests, no el LLM. Evaluado en LangSmith con 35 leads reales comprobados en la web de cada empresa: analizando los fallos pasó del 90 % al 99 % de acierto.
+      <div class="project-type" data-en="Multi-agent · RAG · Azure">Multiagente · RAG · Azure</div>
+      <div class="project-title" data-en="Lead generation platform with AI agents">Plataforma de captación con agentes de IA</div>
+      <div class="project-desc" data-en="Two LangGraph systems. A <strong>lead qualification agent</strong> researches a company's website, copies the evidence word for word and lets tested business rules decide (90% → 99% after analysing failures in LangSmith). A <strong>multi-agent website audit</strong> runs specialists in parallel and a legal RAG over Spanish law (LSSI, GDPR) that cites the exact article, checked by an LLM judge. Runs locally or on Azure OpenAI + Azure AI Search, behind a FastAPI API and its own web page, with CI on GitHub Actions.">
+        Dos sistemas en LangGraph. Un <strong>agente de cualificación de leads</strong> investiga la web de una empresa, copia las pruebas literalmente y decide con reglas de negocio con tests (del 90 % al 99 % analizando fallos en LangSmith). Una <strong>auditoría web multiagente</strong> con especialistas en paralelo y un RAG legal (LSSI, RGPD) que cita el artículo exacto, verificado con un LLM como juez. Funciona en local o con Azure OpenAI y Azure AI Search, detrás de una API en FastAPI y una web propia, con CI en GitHub Actions.
       </div>
       <div class="metrics">
         <div class="metric"><b>99 %</b><span data-en="correct action · 35 leads">acción correcta · 35 leads</span></div>
-        <div class="metric"><b data-en="$0.003">0,003 $</b><span data-en="approx. per lead">aprox. por lead</span></div>
-        <div class="metric"><b>5–20 s</b><span data-en="per lead">por lead</span></div>
+        <div class="metric"><b data-en="1.00">1,00</b><span data-en="legal RAG hit@3 · faithfulness">hit@3 y fidelidad · RAG legal</span></div>
+        <div class="metric"><b>140</b><span data-en="tests · CI">tests · CI</span></div>
       </div>
       <div class="project-tags">
         <span class="tag">LangGraph</span>
         <span class="tag">LangSmith</span>
-        <span class="tag">Pydantic</span>
-        <span class="tag">GPT-4.1 mini</span>
-        <span class="tag">Pytest</span>
-        <span class="tag">BeautifulSoup</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Azure OpenAI</span>
+        <span class="tag">Azure AI Search</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">GitHub Actions</span>
       </div>
       <div class="card-links">
         <a href="casos.html#leads" class="card-link primary" data-en="Case study →">Caso de estudio →</a>
+        <a href="https://github.com/albarodriguez7/AgentesIA_Marketing#demo" target="_blank" rel="noopener" class="card-link" data-en="Demo ↗">Demo ↗</a>
         <a href="https://github.com/albarodriguez7/AgentesIA_Marketing" target="_blank" rel="noopener" class="card-link" data-en="Code ↗">Código ↗</a>
       </div>
     </article>
@@ -1380,6 +1388,24 @@
       <div class="project-desc" data-en="A dynamic prompt injects today's date in Madrid plus a 14-day calendar on every message, so the model maps “next Friday” to a real date without doing date arithmetic.">Un prompt dinámico inyecta en cada mensaje la fecha de Madrid y un calendario de 14 días, para que el modelo traduzca «el viernes» a una fecha real sin hacer cálculos.</div>
       <div class="principle-src" data-en="Booking assistant">Asistente de reservas</div>
     </div>
+    <div class="project-card principle">
+      <div class="principle-num">07</div>
+      <div class="project-title" data-en="Citations you can check">Citas que se comprueban</div>
+      <div class="project-desc" data-en="The audit report can only cite articles the legal RAG actually retrieved: code checks every “(LSSI, art. 10)” against the sources, and an LLM judge — itself tested on known cases — checks that each claim is backed by the law.">El informe de auditoría solo puede citar artículos que el RAG legal ha recuperado de verdad: el código comprueba cada «(LSSI, art. 10)» contra las fuentes, y un LLM como juez, probado antes con casos conocidos, verifica que cada afirmación esté respaldada por la ley.</div>
+      <div class="principle-src" data-en="Website audit">Auditoría web</div>
+    </div>
+    <div class="project-card principle">
+      <div class="principle-num">08</div>
+      <div class="project-title" data-en="Decide with data">Decidir con datos</div>
+      <div class="project-desc" data-en="Chunk size, results per query and the move to the cloud were chosen with experiments, not intuition. Azure AI Search matched local Chroma on the same questions (hit@1 0.86, hit@3 1.00) at the cost of ~0.5 s more latency.">El tamaño de los trozos, cuántos se recuperan y el paso a la nube se decidieron con experimentos, no a ojo. Azure AI Search igualó a Chroma en local con las mismas preguntas (hit@1 0,86, hit@3 1,00) a cambio de ~0,5 s más de latencia.</div>
+      <div class="principle-src" data-en="Legal RAG">RAG legal</div>
+    </div>
+    <div class="project-card principle">
+      <div class="principle-num">09</div>
+      <div class="project-title" data-en="The verdict comes from the score">El veredicto sale de la nota</div>
+      <div class="project-desc" data-en="In the audit web page, the big headline (“your website is losing customers”) isn't written by the LLM: code derives it from how many of the 11 checks pass. A site with 3/11 can never get a friendly message.">En la web de auditoría, el titular grande («tu web está dejando escapar clientes») no lo escribe el LLM: lo decide el código según cuántas de las 11 comprobaciones pasan. Una web con 3/11 nunca puede recibir un mensaje amable.</div>
+      <div class="principle-src" data-en="Website audit">Auditoría web</div>
+    </div>
   </div>
 </section>
 
@@ -1390,7 +1416,7 @@
     <div class="project-card"><div class="project-title" data-en="1. Use case">1. Caso de uso</div><div class="project-desc" data-en="Understand the business need and what the assistant or agent has to solve.">Entender la necesidad del negocio y qué tiene que resolver el asistente o el agente.</div></div>
     <div class="project-card"><div class="project-title" data-en="2. Agent design">2. Diseño del agente</div><div class="project-desc" data-en="Choose tools, information sources (RAG), memory, and how it connects to APIs and databases.">Elegir herramientas, fuentes de información (RAG), memoria y cómo se conecta con APIs y bases de datos.</div></div>
     <div class="project-card"><div class="project-title" data-en="3. Testing and evaluation">3. Prueba y evaluación</div><div class="project-desc" data-en="Automated tests for the deterministic logic and LangSmith datasets and traces to measure the agent's answers.">Tests automatizados para la lógica determinista y datasets y trazas en LangSmith para medir las respuestas del agente.</div></div>
-    <div class="project-card"><div class="project-title" data-en="4. Interface and deployment">4. Interfaz y despliegue</div><div class="project-desc" data-en="Streamlit interfaces and FastAPI APIs, deployed to the cloud.">Interfaces en Streamlit y APIs con FastAPI, desplegadas en la nube.</div></div>
+    <div class="project-card"><div class="project-title" data-en="4. Interface and deployment">4. Interfaz y despliegue</div><div class="project-desc" data-en="Streamlit apps or a FastAPI API with its own web page, cloud services such as Azure, and CI with GitHub Actions on every commit.">Apps en Streamlit o una API en FastAPI con web propia, servicios en la nube como Azure y CI con GitHub Actions en cada commit.</div></div>
     <div class="project-card"><div class="project-title" data-en="5. Documentation">5. Documentación</div><div class="project-desc" data-en="READMEs with the technical decisions and known limitations, so the project can be understood and improved.">README con las decisiones técnicas y las limitaciones conocidas, para que el proyecto se pueda entender y seguir mejorando.</div></div>
   </div>
 </section>
@@ -1420,15 +1446,15 @@
 
     <div class="stats-grid">
       <div class="stat">
-        <div class="stat-num">2</div>
-        <div class="stat-label" data-en="LangGraph agents on GitHub">Agentes LangGraph en GitHub</div>
+        <div class="stat-num">3</div>
+        <div class="stat-label" data-en="LangGraph agent systems on GitHub">Sistemas de agentes LangGraph en GitHub</div>
       </div>
       <div class="stat">
         <div class="stat-num">99 %</div>
         <div class="stat-label" data-en="Accuracy in LangSmith evaluation (35 real leads)">Acierto en evaluación LangSmith (35 leads reales)</div>
       </div>
       <div class="stat">
-        <div class="stat-num">+100</div>
+        <div class="stat-num">+200</div>
         <div class="stat-label" data-en="Automated tests">Tests automatizados</div>
       </div>
       <div class="stat">
@@ -1504,8 +1530,9 @@
   <div class="section-label" data-en="Currently">Actualmente</div>
   <h2 data-en="What I'm working on">En qué estoy ahora</h2>
   <div class="about-text">
-    <p data-en="Building a lead generation platform with agents: right now, a multi-agent system that audits websites.">Construyendo una plataforma de captación con agentes: ahora, un sistema multiagente de auditoría web.</p>
-    <p data-en="Going deeper into RAG, LLM evaluation and engineering best practices.">Profundizando en RAG, evaluación de LLMs y buenas prácticas de ingeniería.</p>
+    <p data-en="<strong>Airport operations centre with agents.</strong> A discrete-event simulation (SimPy) of a terminal — flights, gates, delays and remote stands — where a team of agents will handle disruptions such as a storm, using an optimiser and a delay predictor as tools, citing EU passenger rights with RAG and asking a human to approve costly decisions. Each strategy is compared against fixed rules on the same repeatable scenario.">
+      <strong>Centro de operaciones aeroportuarias con agentes.</strong> Una simulación de eventos discretos (SimPy) de una terminal, con vuelos, puertas, retrasos y posiciones remotas, donde un equipo de agentes gestionará crisis como una tormenta: usará un optimizador y un predictor de retrasos como herramientas, citará los derechos del pasajero europeos con RAG y pedirá aprobación humana para las decisiones caras. Cada estrategia se compara con reglas fijas en el mismo escenario repetible.</p>
+    <p data-en="Going deeper into multi-agent systems, human-in-the-loop, evaluation and optimisation.">Profundizando en sistemas multiagente, human-in-the-loop, evaluación y optimización.</p>
   </div>
 </section>
 
